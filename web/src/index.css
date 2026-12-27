@@ -1,0 +1,90 @@
+@import 'tailwindcss';
+
+/* Nama warna yang dipakai komponen. Nilainya mengikuti tema di atribut data-tema. */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --color-good: var(--good);
+}
+
+/* Gelap: ruang studio saat lampunya dimatikan. */
+:root {
+  color-scheme: dark;
+  --ink: #141216;
+  --panel: #1d1a20;
+  --raised: #2b2631;
+  --line: #40394a;
+  --text: #f3eee8;
+  --muted: #b3a9b3;
+  --brand: #ff7a59;
+  --on-brand: #2a0d05;
+  --accent: #ffc145;
+  --danger: #ff9aab;
+  --good: #7fd8a4;
+}
+
+/* Terang: kertas gambar. */
+:root[data-tema='terang'] {
+  color-scheme: light;
+  --ink: #f4efe6;
+  --panel: #fffdf8;
+  --raised: #ebe3d5;
+  --line: #cfc3af;
+  --text: #241d1a;
+  --muted: #655950;
+  --brand: #b93c1b;
+  --on-brand: #ffffff;
+  --accent: #875700;
+  --danger: #b3123b;
+  --good: #17704a;
+}
+
+body {
+  @apply bg-ink text-text antialiased;
+}
+
+h1,
+.judul {
+  @apply font-serif tracking-tight;
+}
+
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-accent;
+}
+
+dialog::backdrop {
+  background: rgb(10 6 12 / 0.65);
+}
+
+/* Garis lima warna, tanda khas studio ini. */
+.garis-warna {
+  height: 4px;
+  background: linear-gradient(90deg, #ff7a59 0 20%, #ffc145 0 40%, #4fb3a5 0 60%, #6f7de0 0 80%, #c56bb8 0);
+}
+
+/* Bidang kosong tempat karya yang belum jadi. */
+.kanvas-kosong {
+  background-color: var(--raised);
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dikerjakan {
+    animation: geser 1.6s linear infinite;
+  }
+}
+
+@keyframes geser {
+  to {
+    background-position: 18px 18px;
+  }
+}

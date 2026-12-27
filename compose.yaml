@@ -1,0 +1,27 @@
+services:
+  acstudio:
+    build: .
+    init: true
+    # Hanya bisa dibuka dari komputer ini. Baca docs/KEAMANAN.md sebelum membukanya ke jaringan.
+    ports: ["127.0.0.1:${PORT:-8000}:8000"]
+    environment:
+      WORKERS: ${WORKERS:-2}
+      TIME_LIMIT_SECONDS: ${TIME_LIMIT_SECONDS:-90}
+      WORKER_MEMORY_MB: ${WORKER_MEMORY_MB:-128}
+      STORAGE_MB: ${STORAGE_MB:-200}
+      SESSION_HOURS: ${SESSION_HOURS:-12}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      ALLOW_REGISTRATION: ${ALLOW_REGISTRATION:-true}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
+    volumes: ["data:/data"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    cpus: 2
+    pids_limit: 128
+    restart: unless-stopped
+
+volumes:
+  data:

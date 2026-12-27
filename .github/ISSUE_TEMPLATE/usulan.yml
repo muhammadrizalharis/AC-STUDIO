@@ -1,0 +1,15 @@
+name: Usulkan perbaikan
+description: Ide untuk fitur atau gaya baru
+labels: [enhancement]
+body:
+  - type: textarea
+    id: kebutuhan
+    attributes:
+      label: Masalah apa yang ingin diselesaikan?
+    validations:
+      required: true
+  - type: textarea
+    id: usulan
+    attributes:
+      label: Usulan Anda
+      description: Untuk gaya baru, jelaskan rumusnya dan sertakan contoh gambarnya bila ada.
